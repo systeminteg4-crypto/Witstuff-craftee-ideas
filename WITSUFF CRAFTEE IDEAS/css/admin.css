@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;margin:0;background:#0f1724;color:#e6eef8}
+.admin-sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:#071127;padding:20px;border-right:1px solid rgba(255,255,255,0.03)}
+.admin-brand{font-weight:700;color:#ffd966;margin-bottom:18px}
+.admin-sidebar nav a{display:block;color:#a9c1db;padding:10px 8px;text-decoration:none;border-radius:6px;margin-bottom:6px}
+.admin-sidebar nav a.active, .admin-sidebar nav a:hover{background:rgba(255,217,102,0.06);color:#ffd966}
+.admin-main{margin-left:240px;padding:24px}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.admin-topbar h1{margin:0;color:#fff}
+.card{background:#0b1726;padding:18px;border-radius:10px;box-shadow: 0 6px 18px rgba(0,0,0,0.4);margin-bottom:16px}
+.admin-cards{display:flex;gap:16px}
+.admin-cards .card{flex:1;text-align:center}
+.card h3{color:#ffd966;font-size:1.6rem;margin-bottom:6px}
+.product-form input, .product-form button{display:block;width:100%;padding:10px;margin-top:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:#071127;color:#e6eef8}
+.product-list .prod-row{display:flex;justify-content:space-between;padding:10px;border-bottom:1px dashed rgba(255,255,255,0.03)}
+.admin-panel{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.admin-main{margin-left:0;padding:14px}.admin-sidebar{position:relative;width:100%;display:flex;gap:10px;overflow:auto}.admin-panel{grid-template-columns:1fr}}

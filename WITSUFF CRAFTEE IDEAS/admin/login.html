@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Witstuff Admin Login</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffdf8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.login-container {
+    background-color: #fff5f8;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+h2 {
+    margin-bottom: 20px;
+    color: #6b4c4c;
+}
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #d9d9d9;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: #ffe4e1;
+    color: #6b4c4c;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+button:hover {
+    background-color: #ffdce0;
+}
+p {
+    margin-top: 10px;
+    color: red;
+}
+</style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Admin Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="error-msg"></p>
+</div>
+
+<script>
+const adminUser = "admin";  
+const adminPass = "12345";   
+
+function login(){
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const errorMsg = document.getElementById('error-msg');
+
+    if(username === adminUser && password === adminPass){
+        window.location.href = "admin.html";  
+    } else {
+        errorMsg.textContent = "Invalid username or password!";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop - Witstuff Craftee Ideas</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:0;background:#fffdf8;color:#5b4b4b;}
+header{background:#ffeaea;color:#6b4c4c;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+header h1{margin:0;font-size:2em;}
+nav a{text-decoration:none;color:#6b4c4c;margin-left:20px;font-weight:bold;transition:color 0.2s;}
+nav a:hover{color:#ff7f7f;}
+.shop-container{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:40px 20px;}
+@media(max-width:900px){.shop-container{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.shop-container{grid-template-columns:1fr;}}
+.product-card{border-radius:15px;padding:15px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.03);transition:transform 0.2s,box-shadow 0.2s;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 8px 15px rgba(0,0,0,0.08);}
+.product-card img{width:100%;height:180px;object-fit:cover;border-radius:12px;}
+.product-card h3{margin:10px 0 5px;}
+.product-card p{margin:5px 0;font-weight:bold;}
+.product-card button{border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:bold;background:#ffe4e1;color:#6b4c4c;transition:background 0.2s;}
+.product-card button:hover{background:#ffdce0;}
+footer{text-align:center;padding:20px;background:#ffeaea;color:#6b4c4c;font-size:0.9em;margin-top:40px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Witstuff Craftee Ideas</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">Cart</a>
+<a href="admin-login.html">Admin</a>
+</nav>
+</header>
+
+<section class="shop-container" id="shop-container"></section>
+
+<footer>&copy; 2025 Witstuff Craftee Ideas</footer>
+
+<script>
+
+let products=JSON.parse(localStorage.getItem('products'))||[
+{name:"Red Rose Bouquet",price:15,img:"images/rose_bouquet.jpg",bg:"#ffe4e1"},
+{name:"Sunflower Bundle",price:12,img:"images/sunflower_bundle.jpg",bg:"#fff0f5"},
+{name:"Tulip Bunch",price:10,img:"images/tulip_bunch.jpg",bg:"#e6f7ff"},
+{name:"Lavender Bouquet",price:18,img:"images/lavender_bouquet.jpg",bg:"#fff5e6"},
+{name:"Mixed Flowers",price:20,img:"images/mixed_flowers.jpg",bg:"#eafff1"},
+{name:"Pink Roses",price:16,img:"images/pink_roses.jpg",bg:"#fff0f0"},
+{name:"Blue Hydrangea",price:14,img:"images/blue_hydrangea.jpg",bg:"#fff8e6"},
+{name:"Orchid Bunch",price:22,img:"images/orchid_bunch.jpg",bg:"#e6fff8"},
+{name:"Yellow Daisy",price:11,img:"images/yellow_daisy.jpg",bg:"#fff0e6"},
+{name:"Purple Iris",price:17,img:"images/purple_iris.jpg",bg:"#f0e6ff"},
+{name:"Carnation Bundle",price:13,img:"images/carnation_bundle.jpg",bg:"#ffe6f0"},
+{name:"Peony Bouquet",price:19,img:"images/peony_bouquet.jpg",bg:"#e6fff0"},
+{name:"White Lily",price:16,img:"images/white_lily.jpg",bg:"#fff8f0"},
+{name:"Red Tulip",price:12,img:"images/red_tulip.jpg",bg:"#f0f8ff"},
+{name:"Mixed Wildflowers",price:21,img:"images/mixed_wildflowers.jpg",bg:"#fff0f8"},
+];
+localStorage.setItem('products',JSON.stringify(products));
+
+const container=document.getElementById('shop-container');
+function renderProducts(){
+    container.innerHTML='';
+    products.forEach(p=>{
+        const div=document.createElement('div');
+        div.className="product-card";
+        div.style.backgroundColor=p.bg;
+        div.innerHTML=`<img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><p>$${p.price}</p><button onclick="addToCart('${p.name}',${p.price})">Add to Cart</button>`;
+        container.appendChild(div);
+    });
+}
+function addToCart(name,price){
+    let cart=JSON.parse(localStorage.getItem('cart'))||[];
+    let existing=cart.find(item=>item.name===name);
+    if(existing){existing.quantity+=1;}else{cart.push({name,price,quantity:1});}
+    localStorage.setItem('cart',JSON.stringify(cart));
+    alert(name+" added to cart!");
+}
+renderProducts();
+</script>
+
+</body>
+</html>

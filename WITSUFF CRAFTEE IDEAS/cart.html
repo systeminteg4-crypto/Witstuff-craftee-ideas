@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - Witstuff Craftee Ideas</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:0;background:#fffdf8;color:#5b4b4c;}
+header{background:#ffeaea;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+header h1{margin:0;font-size:2em;}
+nav a{text-decoration:none;color:#6b4c4c;margin-left:20px;font-weight:bold;transition:color 0.2s;}
+nav a:hover{color:#ff7f7f;}
+main{padding:40px 20px;max-width:900px;margin:0 auto;}
+.cart-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;padding:10px;border-radius:12px;background:#ffe4e1;}
+button{padding:6px 12px;border-radius:8px;border:none;cursor:pointer;background:#ffdce0;color:#6b4c4c;font-weight:bold;transition:background 0.2s;}
+button:hover{background:#ffe4e1;}
+footer{text-align:center;padding:20px;background:#ffeaea;color:#6b4c4c;font-size:0.9em;margin-top:40px;}
+.total{font-weight:bold;text-align:right;margin-top:20px;font-size:1.2em;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Witstuff Craftee Ideas</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="cart.html">Cart</a>
+<a href="admin-login.html">Admin</a>
+</nav>
+</header>
+
+<main>
+<h2>Your Cart</h2>
+<div id="cart-container"></div>
+<div class="total" id="total"></div>
+<button onclick="checkout()">Checkout</button>
+</main>
+
+<footer>&copy; 2025 Witstuff Craftee Ideas</footer>
+
+<script>
+function renderCart(){
+    const container=document.getElementById('cart-container');
+    container.innerHTML='';
+    let cart=JSON.parse(localStorage.getItem('cart'))||[];
+    if(cart.length===0){container.innerHTML='<p>Your cart is empty.</p>';document.getElementById('total').textContent='';return;}
+    let total=0;
+    cart.forEach((item,index)=>{
+        total+=item.price*item.quantity;
+        const div=document.createElement('div');
+        div.className='cart-item';
+        div.innerHTML=`<span>${item.name} x ${item.quantity} ($${(item.price*item.quantity).toFixed(2)})</span><button onclick="removeItem(${index})">Remove</button>`;
+        container.appendChild(div);
+    });
+    document.getElementById('total').textContent='Total: $'+total.toFixed(2);
+}
+function removeItem(index){
+    let cart=JSON.parse(localStorage.getItem('cart'))||[];
+    cart.splice(index,1);
+    localStorage.setItem('cart',JSON.stringify(cart));
+    renderCart();
+}
+function checkout(){
+    if(confirm("Proceed to checkout?")){
+        localStorage.removeItem('cart');
+        alert("Thank you for your purchase!");
+        renderCart();
+    }
+}
+renderCart();
+</script>
+
+</body>
+</html>

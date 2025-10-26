@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel - Witstuff Craftee Ideas</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:0;background:#fffdf8;color:#5b4b4b;}
+header{background:#ffeaea;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,0.05);}
+header h1{margin:0;font-size:2em;}
+nav a{text-decoration:none;color:#6b4c4c;margin-left:20px;font-weight:bold;transition:color 0.2s;}
+nav a:hover{color:#ff7f7f;}
+main{padding:40px 20px;max-width:900px;margin:0 auto;}
+h2{text-align:center;margin-bottom:20px;}
+.order-list,.product-list{background:#fff5f8;border-radius:15px;padding:20px;box-shadow:0 4px 10px rgba(0,0,0,0.03);margin-bottom:30px;}
+.order-item,.product-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:10px;border-radius:12px;background:#ffe4e1;}
+button{padding:6px 12px;border-radius:8px;border:none;cursor:pointer;background:#ffdce0;color:#6b4c4c;font-weight:bold;transition:background 0.2s;}
+button:hover{background:#ffe4e1;}
+input{padding:6px 8px;margin-right:5px;border-radius:6px;border:1px solid #d9d9d9;}
+footer{text-align:center;padding:20px;background:#ffeaea;color:#6b4c4c;font-size:0.9em;margin-top:40px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Witstuff Admin</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="cart.html">Cart</a>
+<a href="admin-login.html">Admin</a>
+</nav>
+</header>
+
+<main>
+<h2>Cart / Orders</h2>
+<div class="order-list" id="order-list"></div>
+<button onclick="clearCart()">Clear All Orders</button>
+
+<h2>Manage Products</h2>
+<div class="product-list" id="product-list"></div>
+
+<h3>Add New Product</h3>
+<input type="text" id="new-name" placeholder="Name">
+<input type="number" id="new-price" placeholder="Price">
+<input type="text" id="new-img" placeholder="Image URL">
+<input type="color" id="new-bg" value="#ffe4e1">
+<button onclick="addProduct()">Add Product</button>
+</main>
+
+<footer>&copy; 2025 Witstuff Craftee Ideas</footer>
+
+<script>
+
+let products=JSON.parse(localStorage.getItem('products'))||[];
+localStorage.setItem('products',JSON.stringify(products));
+
+
+function renderOrders(){
+    const container=document.getElementById('order-list');
+    container.innerHTML='';
+    let cart=JSON.parse(localStorage.getItem('cart'))||[];
+    if(cart.length===0){container.innerHTML='<p>No orders yet.</p>';return;}
+    cart.forEach((item,index)=>{
+        const div=document.createElement('div');
+        div.className='order-item';
+        div.innerHTML=`<span>${item.name} x ${item.quantity} ($${(item.price*item.quantity).toFixed(2)})</span><button onclick="removeOrder(${index})">Remove</button>`;
+        container.appendChild(div);
+    });
+}
+function removeOrder(index){
+    let cart=JSON.parse(localStorage.getItem('cart'))||[];
+    cart.splice(index,1);
+    localStorage.setItem('cart',JSON.stringify(cart));
+    renderOrders();
+}
+function clearCart(){
+    if(confirm("Are you sure you want to clear all orders?")){
+        localStorage.removeItem('cart');
+        renderOrders();
+    }
+}
+renderOrders();
+
+
+const productList=document.getElementById('product-list');
+
+function renderProducts(){
+    productList.innerHTML='';
+    products.forEach((p,index)=>{
+        const div=document.createElement('div');
+        div.className='product-item';
+        div.innerHTML=`<span>${p.name} - $${p.price}</span>
+        <button onclick="removeProduct(${index})">Remove</button>`;
+        productList.appendChild(div);
+    });
+}
+
+function addProduct(){
+    const name=document.getElementById('new-name').value;
+    const price=parseFloat(document.getElementById('new-price').value);
+    const img=document.getElementById('new-img').value;
+    const bg=document.getElementById('new-bg').value;
+    if(name && !isNaN(price) && img){
+        products.push({name,price,img,bg});
+        localStorage.setItem('products',JSON.stringify(products));
+        renderProducts();
+        alert("Product added!");
+    }else{alert("Fill all fields correctly.");}
+}
+
+function removeProduct(index){
+    products.splice(index,1);
+    localStorage.setItem('products',JSON.stringify(products));
+    renderProducts();
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>

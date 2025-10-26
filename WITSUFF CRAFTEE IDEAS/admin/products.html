@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Products — Witstuff</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <aside class="admin-sidebar">
+    <div class="admin-brand">Witstuff Admin</div>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="orders.html">Orders</a>
+      <a href="users.html">Users</a>
+      <a href="../index.html">View Site</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <h1>Products</h1>
+      <div class="admin-actions">
+        <button onclick="location.reload()">Refresh</button>
+      </div>
+    </header>
+
+    <section class="admin-panel">
+      <div class="product-form card">
+        <h3>Add New Product</h3>
+        <input id="newTitle" placeholder="Title" />
+        <input id="newPrice" placeholder="Price" type="number" />
+        <input id="newImg" placeholder="Image URL" />
+        <button id="addProductBtn">Add Product</button>
+      </div>
+
+      <div class="product-list card">
+        <h3>Existing Products</h3>
+        <div id="adminProducts"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>
